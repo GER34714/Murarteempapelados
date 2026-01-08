@@ -1,0 +1,833 @@
+<!-- =========================
+     PARTE 1/2 (HEAD + CSS)
+     Landing simple - MurArte Empapelados
+========================= -->
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MurArte Empapelados | Empapelados personalizados & Murales</title>
+  <meta name="description" content="Decoramos tu espacio 100% personalizado. Murales y empapelados. Envíos a todo el país. Pedí tu presupuesto por WhatsApp." />
+  <meta name="theme-color" content="#0f141a" />
+
+  <!-- Open Graph (para compartir) -->
+  <meta property="og:title" content="MurArte Empapelados | Empapelados personalizados & Murales" />
+  <meta property="og:description" content="Decoramos tu espacio 100% personalizado. Envíos a todo el país. Pedí tu presupuesto por WhatsApp." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg:#0f141a;
+      --panel:#131b23;
+      --panel2:#0f1720;
+      --stroke:rgba(255,255,255,.10);
+      --txt:#f3f6fb;
+      --muted:rgba(243,246,251,.72);
+      --muted2:rgba(243,246,251,.55);
+      --brand:#ff5aa5;
+      --brand2:#7cdbff;
+      --ok:#2ee59d;
+      --warn:#ffd166;
+      --shadow: 0 18px 55px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(1000px 600px at 10% 0%, rgba(255,90,165,.22), transparent 55%),
+        radial-gradient(900px 650px at 90% 10%, rgba(124,219,255,.20), transparent 55%),
+        radial-gradient(800px 500px at 50% 110%, rgba(46,229,157,.12), transparent 60%),
+        linear-gradient(180deg, #0b1016 0%, #0f141a 100%);
+      color:var(--txt);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(15,20,26,.85), rgba(15,20,26,.55));
+      border-bottom:1px solid var(--stroke);
+    }
+    .topbar-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; min-width:0;
+    }
+    .brand-badge{
+      width:42px; height:42px; border-radius:50%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,90,165,.8), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(124,219,255,.7), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.15);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      flex:0 0 auto;
+      position:relative;
+      overflow:hidden;
+    }
+    .brand-badge::after{
+      content:"";
+      position:absolute; inset:-20%;
+      background: conic-gradient(from 180deg, rgba(255,90,165,.6), rgba(124,219,255,.6), rgba(46,229,157,.5), rgba(255,90,165,.6));
+      opacity:.25;
+      filter: blur(8px);
+    }
+    .brand-text{display:flex; flex-direction:column; line-height:1.1; min-width:0}
+    .brand-title{font-weight:800; letter-spacing:.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+    .brand-sub{font-size:12px; color:var(--muted2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+    .nav{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .chip{
+      padding:9px 12px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color:rgba(243,246,251,.85);
+      font-size:13px;
+      transition:.2s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .chip:hover{transform: translateY(-1px); border-color:rgba(255,255,255,.18)}
+    .chip.primary{
+      border-color: rgba(255,90,165,.35);
+      background: linear-gradient(135deg, rgba(255,90,165,.22), rgba(124,219,255,.12));
+    }
+
+    /* Hero */
+    .hero{
+      padding:28px 0 18px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr; gap:14px}
+    }
+
+    .card{
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-card{padding:22px}
+    .kicker{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:rgba(243,246,251,.86);
+      font-size:12.5px;
+      width:max-content;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: linear-gradient(180deg, var(--brand), var(--brand2));
+      box-shadow: 0 0 18px rgba(255,90,165,.55);
+    }
+
+    h1{
+      margin:12px 0 10px;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height:1.04;
+      letter-spacing:-.6px;
+    }
+    .hero-sub{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size: clamp(14.5px, 1.7vw, 18px);
+      line-height:1.45;
+      max-width: 62ch;
+    }
+
+    .cta-row{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin:16px 0 4px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      color:var(--txt);
+      font-weight:700;
+      transition:.2s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); border-color:rgba(255,255,255,.18)}
+    .btn.primary{
+      border-color: rgba(255,90,165,.45);
+      background: linear-gradient(135deg, rgba(255,90,165,.30), rgba(124,219,255,.14));
+    }
+    .btn.ghost{
+      background: transparent;
+    }
+    .btn small{font-weight:600; color:var(--muted2)}
+    .btn .ico{width:18px; height:18px; display:inline-block}
+
+    .hero-metas{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:10px;
+      margin-top:14px;
+    }
+    @media (max-width: 520px){
+      .hero-metas{grid-template-columns:1fr; }
+    }
+    .meta{
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.18);
+      border-radius: 16px;
+      padding:12px;
+      min-height:76px;
+    }
+    .meta-title{font-weight:800; font-size:13px; margin:0 0 4px}
+    .meta-text{margin:0; color:var(--muted2); font-size:12.5px; line-height:1.35}
+
+    /* Visual panel (derecha) */
+    .visual{
+      position:relative;
+      min-height: 320px;
+    }
+    .visual .head{
+      padding:16px 16px 10px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      border-bottom:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(0,0,0,.18), transparent);
+    }
+    .visual .head strong{font-size:14px}
+    .visual .head span{font-size:12px; color:var(--muted2)}
+    .gallery{
+      padding:14px;
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+    .shot{
+      border-radius: 16px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      overflow:hidden;
+      position:relative;
+      min-height: 120px;
+    }
+    .shot::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(220px 160px at 30% 30%, rgba(255,90,165,.28), transparent 60%),
+        radial-gradient(220px 160px at 70% 70%, rgba(124,219,255,.22), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      filter:saturate(1.05);
+    }
+    .shot .label{
+      position:absolute; left:10px; bottom:10px;
+      font-size:12px;
+      padding:6px 9px;
+      border-radius:999px;
+      background: rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.14);
+      color:rgba(243,246,251,.86);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Secciones */
+    .section{padding:18px 0}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size: 20px;
+      letter-spacing:-.2px;
+    }
+    .section-head p{
+      margin:0;
+      color:var(--muted2);
+      font-size: 13px;
+      max-width: 68ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:12px;
+    }
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr; } }
+
+    .box{
+      padding:16px;
+      border-radius: var(--radius);
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.18);
+    }
+    .box h3{margin:0 0 8px; font-size:15px}
+    .box p{margin:0; color:var(--muted2); font-size:13px; line-height:1.45}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; color:rgba(243,246,251,.86);
+      padding:7px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      margin-bottom:10px;
+    }
+    .pill i{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--ok);
+      box-shadow: 0 0 14px rgba(46,229,157,.35);
+      display:inline-block;
+    }
+
+    /* Form */
+    .form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    @media (max-width: 720px){ .form{grid-template-columns:1fr;} }
+    .field label{
+      display:block; font-size:12px; color:var(--muted2);
+      margin:0 0 6px;
+    }
+    .field input, .field select, .field textarea{
+      width:100%;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.22);
+      color:var(--txt);
+      padding:12px 12px;
+      outline:none;
+      font-size:14px;
+    }
+    .field textarea{min-height: 98px; resize: vertical; grid-column:1/-1}
+    .hint{font-size:12px; color:var(--muted2); margin-top:8px; line-height:1.35}
+    .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+
+    /* FAQ */
+    .faq{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 900px){ .faq{grid-template-columns:1fr;} }
+    details{
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.18);
+      border-radius: 16px;
+      padding:12px 12px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      font-size:14px;
+      list-style:none;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{margin:8px 0 0; color:var(--muted2); font-size:13px; line-height:1.45}
+
+    /* Footer */
+    footer{
+      padding:18px 0 84px; /* deja espacio para el botón flotante */
+      border-top:1px solid var(--stroke);
+      margin-top:10px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.20));
+    }
+    .foot{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+    }
+    .foot small{color:var(--muted2); line-height:1.35}
+    .foot a{color:rgba(243,246,251,.86); text-decoration:underline}
+
+    /* WhatsApp flotante (chico, pegado a borde y sin tapar footer) */
+    .wa-float{
+      position:fixed;
+      right:10px;
+      bottom:10px;
+      z-index:60;
+      display:flex; align-items:center; gap:10px;
+    }
+    .wa-bubble{
+      display:none;
+      max-width: 220px;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.40);
+      color:rgba(243,246,251,.92);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      font-size:12.5px;
+      line-height:1.25;
+    }
+    @media (min-width: 900px){
+      .wa-bubble{display:block}
+    }
+    .wa-btn{
+      width:46px; height:46px;
+      border-radius: 16px;
+      border:1px solid rgba(46,229,157,.35);
+      background: linear-gradient(135deg, rgba(46,229,157,.22), rgba(0,0,0,.12));
+      display:grid; place-items:center;
+      box-shadow: 0 16px 40px rgba(0,0,0,.40);
+      transition:.2s ease;
+    }
+    .wa-btn:hover{transform: translateY(-2px)}
+    .wa-btn svg{width:22px; height:22px}
+
+    /* mini separador */
+    .hr{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+      margin:14px 0;
+    }
+  </style>
+</head><!-- =========================
+     PARTE 2/2 (BODY + JS)
+========================= -->
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <div class="brand-text">
+          <div class="brand-title">MurArte Empapelados</div>
+          <div class="brand-sub">Empapelados personalizados • Murales • Envíos a todo el país</div>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegación">
+        <a class="chip" href="#trabajos">Trabajos</a>
+        <a class="chip" href="#como">Cómo trabajamos</a>
+        <a class="chip" href="#faq">Preguntas</a>
+        <a class="chip primary" href="#presupuesto">Pedir presupuesto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="hero">
+    <div class="wrap hero-grid">
+      <section class="card hero-card">
+        <div class="kicker"><span class="dot"></span> Decoramos tu espacio 100% personalizado</div>
+        <h1>Empapelados y murales que transforman tu ambiente en 48 horas.</h1>
+        <p class="hero-sub">
+          Diseños a medida, asesoramiento simple y un proceso claro. Contanos tu idea, elegimos el estilo y te pasamos presupuesto.
+          Si estás en otra provincia, enviamos a todo el país.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#presupuesto">
+            <span class="ico" aria-hidden="true">✦</span>
+            Pedir presupuesto
+          </a>
+          <a class="btn ghost" href="#trabajos">
+            <span class="ico" aria-hidden="true">▦</span>
+            Ver ejemplos
+          </a>
+          <a class="btn" id="btnInstagram" href="#" target="_blank" rel="noopener">
+            <span class="ico" aria-hidden="true">◎</span>
+            Ver Instagram <small>(@murartempapelados)</small>
+          </a>
+        </div>
+
+        <div class="hero-metas">
+          <div class="meta">
+            <p class="meta-title">Personalización real</p>
+            <p class="meta-text">Adaptamos el diseño a tu pared, estilo y ambiente. Te guiamos con medidas y recomendaciones.</p>
+          </div>
+          <div class="meta">
+            <p class="meta-title">Envíos a todo el país</p>
+            <p class="meta-text">Preparación segura + seguimiento. También coordinamos instalación si aplica.</p>
+          </div>
+          <div class="meta">
+            <p class="meta-title">Atención rápida</p>
+            <p class="meta-text">Respondemos por WhatsApp con preguntas concretas para cotizar sin vueltas.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card visual" aria-label="Vista previa de estilos">
+        <div class="head">
+          <div>
+            <strong>Estilos populares</strong><br/>
+            <span>Minimal • Naturaleza • Infantil • Texturas</span>
+          </div>
+          <span style="color:rgba(243,246,251,.65); font-size:12px">Vista previa</span>
+        </div>
+        <div class="gallery">
+          <div class="shot"><div class="label">Texturas suaves</div></div>
+          <div class="shot"><div class="label">Infantil</div></div>
+          <div class="shot"><div class="label">Naturaleza</div></div>
+          <div class="shot"><div class="label">Murales</div></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section id="trabajos" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Trabajos y resultados</h2>
+          <p>Mostrá tus mejores publicaciones acá: pegá links o cambiá las imágenes por las tuyas cuando quieras.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="box">
+          <div class="pill"><i></i> Antes / Después</div>
+          <h3>Un cambio que se nota</h3>
+          <p>Ideal para living, dormitorio o local. Te ayudamos a elegir un diseño que combine con tus muebles e iluminación.</p>
+        </div>
+        <div class="box">
+          <div class="pill"><i></i> Infantil</div>
+          <h3>Habitaciones que inspiran</h3>
+          <p>Diseños con colores suaves o personajes/temáticas. Te pedimos solo 3 datos y te armamos una propuesta.</p>
+        </div>
+        <div class="box">
+          <div class="pill"><i></i> Murales</div>
+          <h3>Impacto visual premium</h3>
+          <p>Murales a medida: una pared protagonista para transformar tu espacio sin obras ni complicaciones.</p>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="grid">
+        <div class="box">
+          <h3>Materiales y terminación</h3>
+          <p>Definimos el tipo de papel/vinilo según tu ambiente (humedad, tránsito, limpieza) para que quede impecable.</p>
+        </div>
+        <div class="box">
+          <h3>Medidas y guía</h3>
+          <p>Te explicamos cómo medir (alto x ancho) y qué fotos mandar para cotizar sin errores.</p>
+        </div>
+        <div class="box">
+          <h3>Entrega y coordinación</h3>
+          <p>Envíos a todo el país. Si necesitás, coordinamos recomendaciones de instalación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Cómo trabajamos</h2>
+          <p>Proceso simple en 4 pasos, pensado para cerrar rápido y sin idas y vueltas.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="box">
+          <h3>1) Contanos tu idea</h3>
+          <p>Ambiente (living/dormitorio/local), estilo (minimal/naturaleza/infantil) y medidas aproximadas.</p>
+        </div>
+        <div class="box">
+          <h3>2) Propuesta + precio</h3>
+          <p>Te enviamos una propuesta clara con opciones y el presupuesto según tamaño y material.</p>
+        </div>
+        <div class="box">
+          <h3>3) Producción</h3>
+          <p>Confirmado el diseño, se produce y se prepara para envío con embalaje seguro.</p>
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="grid">
+        <div class="box">
+          <h3>4) Envío / instalación</h3>
+          <p>Te pasamos seguimiento y tips de colocación. Si necesitás, te orientamos con instaladores.</p>
+        </div>
+        <div class="box">
+          <h3>Envíos a todo el país</h3>
+          <p>Coordinación por WhatsApp. Te pedimos los datos mínimos para cotizar envío y tiempos.</p>
+        </div>
+        <div class="box">
+          <h3>Atención rápida</h3>
+          <p>Respondemos con preguntas concretas y mensaje armado para que avances sin pérdida de tiempo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="presupuesto" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Pedir presupuesto</h2>
+          <p>Completá esto y te abre WhatsApp con el mensaje listo. Cambiá el número en el código cuando lo tengas.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px">
+        <div class="form" role="form" aria-label="Formulario de presupuesto">
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" placeholder="Tu nombre" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="zona">Ciudad / Provincia</label>
+            <input id="zona" type="text" placeholder="Ej: Buenos Aires, Córdoba, Mendoza..." />
+          </div>
+
+          <div class="field">
+            <label for="ambiente">Ambiente</label>
+            <select id="ambiente">
+              <option value="Living">Living</option>
+              <option value="Dormitorio">Dormitorio</option>
+              <option value="Habitación infantil">Habitación infantil</option>
+              <option value="Local / negocio">Local / negocio</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="medidas">Medidas (aprox.)</label>
+            <input id="medidas" type="text" placeholder="Ej: 2,60m alto x 3,10m ancho" />
+          </div>
+
+          <div class="field" style="grid-column:1/-1">
+            <label for="estilo">Estilo / idea (opcional)</label>
+            <input id="estilo" type="text" placeholder="Ej: flores suaves, selva, textura beige, nubes, etc." />
+          </div>
+
+          <div class="field">
+            <label for="cuando">¿Para cuándo lo necesitás?</label>
+            <select id="cuando">
+              <option value="Esta semana">Esta semana</option>
+              <option value="En 2 semanas">En 2 semanas</option>
+              <option value="Este mes">Este mes</option>
+              <option value="Sin apuro">Sin apuro</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="envio">¿Necesitás envío?</label>
+            <select id="envio">
+              <option value="Sí, a domicilio">Sí, a domicilio</option>
+              <option value="Lo retiro / coordino">Lo retiro / coordino</option>
+              <option value="A confirmar">A confirmar</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="instalacion">¿Instalación?</label>
+            <select id="instalacion">
+              <option value="No, solo el empapelado/mural">No, solo el empapelado/mural</option>
+              <option value="Sí, necesito asesoramiento">Sí, necesito asesoramiento</option>
+              <option value="A confirmar">A confirmar</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="presu">Rango de inversión (opcional)</label>
+            <select id="presu">
+              <option value="A definir">A definir</option>
+              <option value="Económico">Económico</option>
+              <option value="Intermedio">Intermedio</option>
+              <option value="Premium">Premium</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="detalle">Detalles extra</label>
+            <textarea id="detalle" placeholder="Ej: pared con ventana, humedad, si ya hay pintura, fotos, etc."></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="btnEnviar" type="button">
+            <span class="ico" aria-hidden="true">✆</span> Enviar por WhatsApp
+          </button>
+          <button class="btn" id="btnCopiar" type="button">
+            <span class="ico" aria-hidden="true">⎘</span> Copiar mensaje
+          </button>
+        </div>
+
+        <div class="hint" id="hint">
+          Tip: para cotizar rápido, sumá 2 fotos de la pared (de frente y desde un costado) cuando envíes el WhatsApp.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Preguntas frecuentes</h2>
+          <p>Respuestas cortas y directas para eliminar objeciones sin perder la venta.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>¿Qué necesitan para cotizar?</summary>
+          <p>Ambiente + medidas (alto x ancho) + ciudad/provincia. Si podés, 1–2 fotos de la pared para evitar errores.</p>
+        </details>
+        <details>
+          <summary>¿Hacen envíos a todo el país?</summary>
+          <p>Sí. Coordinamos por WhatsApp y te pasamos seguimiento. El costo depende de destino y tamaño.</p>
+        </details>
+        <details>
+          <summary>¿Es difícil de colocar?</summary>
+          <p>Te damos tips y recomendaciones. Si preferís, pedinos asesoramiento/instalación según zona.</p>
+        </details>
+        <details>
+          <summary>¿Se puede limpiar?</summary>
+          <p>Depende del material elegido. Te recomendamos el ideal según el ambiente (cocina, baño, dormitorio, local).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <strong style="display:block; margin-bottom:6px">MurArte Empapelados</strong>
+        <small>Empapelados personalizados • Murales • Buenos Aires, Argentina • Envíos a todo el país</small>
+      </div>
+      <small>
+        <a href="https://ciborg347.onrender.com" target="_blank" rel="noopener">Creado y diseñado por Ciborg 347</a>
+      </small>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <div class="wa-float" aria-label="Contactar por WhatsApp avoiding tapar el footer">
+    <div class="wa-bubble">¿Te paso presupuesto? Mandame <b>medidas</b> y <b>ciudad</b>.</div>
+    <a class="wa-btn" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3C9.1 3 3.5 8.5 3.5 15.3c0.0 2.4.7 4.7 2 6.7L4 29l7.2-1.9c1.9 1.0 4.1 1.6 6.8 1.6 6.9 0 12.5-5.5 12.5-12.4C30.5 8.5 22.9 3 16 3Z" stroke="rgba(46,229,157,.85)" stroke-width="1.4" />
+        <path d="M12.7 10.6c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.3.4-1.3 1.2-1.3 3 0 1.8 1.3 3.5 1.5 3.8.2.2 2.6 4.1 6.4 5.6 3.1 1.2 3.8 1.0 4.5.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.6-.4-.3-.1-2.3-1.1-2.6-1.2-.3-.1-.6-.1-.8.2-.2.2-1.0 1.2-1.2 1.4-.2.2-.4.3-.8.1-.3-.1-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.2-.6.2-.2.3-.4.5-.6.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-2.0-1.1-2.7Z" fill="rgba(46,229,157,.92)"/>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    /* =========================
+       CONFIGURACIÓN RÁPIDA
+       Reemplazá estos valores:
+    ========================= */
+    const INSTAGRAM_URL = "https://www.instagram.com/murartempapelados/";
+    // IMPORTANTE: poné el número real con país y área, sin +, sin espacios. Ej AR: 54911XXXXXXXX
+    const WHATSAPP_NUMBER = "5491100000000"; // <-- CAMBIAR
+
+    // Links
+    document.getElementById("btnInstagram").href = INSTAGRAM_URL;
+
+    function buildMessage(){
+      const nombre = (document.getElementById("nombre").value || "").trim();
+      const zona = (document.getElementById("zona").value || "").trim();
+      const ambiente = document.getElementById("ambiente").value;
+      const medidas = (document.getElementById("medidas").value || "").trim();
+      const estilo = (document.getElementById("estilo").value || "").trim();
+      const cuando = document.getElementById("cuando").value;
+      const envio = document.getElementById("envio").value;
+      const instalacion = document.getElementById("instalacion").value;
+      const presu = document.getElementById("presu").value;
+      const detalle = (document.getElementById("detalle").value || "").trim();
+
+      const lines = [];
+      lines.push("Hola! 👋 Quiero un presupuesto para empapelado/mural.");
+      if(nombre) lines.push("• Nombre: " + nombre);
+      if(zona) lines.push("• Ciudad/Provincia: " + zona);
+      lines.push("• Ambiente: " + ambiente);
+      if(medidas) lines.push("• Medidas aprox.: " + medidas);
+      if(estilo) lines.push("• Estilo/idea: " + estilo);
+      lines.push("• ¿Para cuándo?: " + cuando);
+      lines.push("• Envío: " + envio);
+      lines.push("• Instalación: " + instalacion);
+      lines.push("• Rango: " + presu);
+      if(detalle) lines.push("• Detalles: " + detalle);
+      lines.push("");
+      lines.push("Si querés, adjunto fotos de la pared para cotizar mejor. Gracias!");
+      return lines.join("\n");
+    }
+
+    function waUrl(msg){
+      const text = encodeURIComponent(msg);
+      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + text;
+    }
+
+    // Botones
+    const btnEnviar = document.getElementById("btnEnviar");
+    const btnCopiar = document.getElementById("btnCopiar");
+    const hint = document.getElementById("hint");
+    const waFloat = document.getElementById("waFloat");
+
+    function syncWhatsAppLinks(){
+      const msg = buildMessage();
+      const link = waUrl(msg);
+      waFloat.href = link;
+      return {msg, link};
+    }
+
+    btnEnviar.addEventListener("click", () => {
+      const { link } = syncWhatsAppLinks();
+      window.open(link, "_blank", "noopener");
+    });
+
+    btnCopiar.addEventListener("click", async () => {
+      const { msg } = syncWhatsAppLinks();
+      try{
+        await navigator.clipboard.writeText(msg);
+        hint.textContent = "Mensaje copiado. Pegalo en WhatsApp y agregá fotos si podés.";
+        setTimeout(()=> hint.textContent = "Tip: para cotizar rápido, sumá 2 fotos de la pared (de frente y desde un costado) cuando envíes el WhatsApp.", 2400);
+      }catch(e){
+        hint.textContent = "No pude copiar automático. Mantené apretado y copiá manual.";
+        setTimeout(()=> hint.textContent = "Tip: para cotizar rápido, sumá 2 fotos de la pared (de frente y desde un costado) cuando envíes el WhatsApp.", 2400);
+      }
+    });
+
+    // Ajuste para que el botón flotante no tape el footer:
+    // Si el usuario está cerca del final, lo subimos un poco.
+    const waFloatWrap = document.querySelector(".wa-float");
+    function adjustFloating(){
+      const doc = document.documentElement;
+      const scrollBottom = doc.scrollHeight - (window.scrollY + window.innerHeight);
+      const minBottom = 10;
+      const extra = Math.max(0, 80 - scrollBottom); // cuando se acerca al final, sube
+      waFloatWrap.style.bottom = (minBottom + extra) + "px";
+    }
+    window.addEventListener("scroll", adjustFloating, {passive:true});
+    window.addEventListener("resize", adjustFloating);
+    adjustFloating();
+
+    // Inicial
+    syncWhatsAppLinks();
+  </script>
+</body>
+</html>
